@@ -1,70 +1,251 @@
-# Getting Started with Create React App
+# MERN Task Distribution System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack web application built with the MERN stack (MongoDB, Express.js, React.js, Node.js) for managing agents and distributing tasks from CSV uploads.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Admin Authentication**: Secure login system with JWT tokens
+- **Agent Management**: Create, read, update, and delete agents
+- **CSV Upload**: Upload CSV files with task data (FirstName, Phone, Notes)
+- **Task Distribution**: Automatically distribute tasks equally among 5 agents
+- **Real-time Dashboard**: View statistics and manage the system
+- **Responsive UI**: Modern Material-UI interface
 
-### `npm start`
+## Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Before running this application, make sure you have the following installed:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js (v14 or higher)
+- MongoDB (v4.4 or higher)
+- npm or yarn
 
-### `npm test`
+## Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd mern-task-distribution-system
+   ```
 
-### `npm run build`
+2. **Install dependencies**
+   ```bash
+   # Install root dependencies
+   npm install
+   
+   # Install backend dependencies
+   cd backend
+   npm install
+   
+   # Install frontend dependencies
+   cd ../frontend
+   npm install
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **Environment Configuration**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   **Backend (.env file in backend directory):**
+   ```env
+   PORT=5000
+   MONGODB_URI=mongodb://localhost:27017/task_distribution_system
+   JWT_SECRET=your_jwt_secret_key_here_please_change_in_production
+   NODE_ENV=development
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   **Frontend (.env file in frontend directory):**
+   ```env
+   REACT_APP_API_URL=http://localhost:5000/api
+   ```
 
-### `npm run eject`
+4. **Start MongoDB**
+   Make sure MongoDB is running on your system:
+   ```bash
+   # On Windows
+   net start MongoDB
+   
+   # On macOS/Linux
+   sudo systemctl start mongod
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Running the Application
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Development Mode
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. **Start the backend server**
+   ```bash
+   cd backend
+   npm run dev
+   ```
+   The backend will run on http://localhost:5000
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+2. **Start the frontend application**
+   ```bash
+   cd frontend
+   npm start
+   ```
+   The frontend will run on http://localhost:3000
 
-## Learn More
+3. **Using the root package.json scripts**
+   ```bash
+   # Install all dependencies
+   npm run install-all
+   
+   # Start both frontend and backend concurrently
+   npm run dev
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Production Mode
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. **Build the frontend**
+   ```bash
+   cd frontend
+   npm run build
+   ```
 
-### Code Splitting
+2. **Start the backend in production**
+   ```bash
+   cd backend
+   npm start
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Usage
 
-### Analyzing the Bundle Size
+### Initial Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. **Create Admin Account**
+    - Open the application in your browser (http://localhost:3000)
+    - Click "Don't have an account? Create one"
+    - Enter your admin credentials
+    - Click "Create Account"
 
-### Making a Progressive Web App
+2. **Login**
+    - Use your admin credentials to login
+    - You'll be redirected to the dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Managing Agents
 
-### Advanced Configuration
+1. **Navigate to Agents**
+    - Click "Manage Agents" on the dashboard
+    - Or use the navigation menu
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+2. **Add Agents**
+    - Click "Add Agent" button
+    - Fill in the required information:
+        - Name
+        - Email
+        - Mobile Number with country code
+        - Password
+    - Click "Create"
 
-### Deployment
+3. **Edit/Delete Agents**
+    - Use the action buttons in the agents table
+    - Edit: Modify agent information
+    - Delete: Soft delete the agent
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Uploading and Distributing Tasks
 
-### `npm run build` fails to minify
+1. **Navigate to Tasks**
+    - Click "Upload & Distribute Tasks" on the dashboard
+    - Or use the navigation menu
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. **Prepare CSV File**
+   Create a CSV file with the following columns:
+   ```
+   FirstName,Phone,Notes
+   John Doe,1234567890,Important client
+   Jane Smith,0987654321,Follow up needed
+   ```
+
+   **Supported file formats:** CSV, XLSX, XLS
+   **Column names accepted:**
+    - FirstName: firstname, FirstName, first_name
+    - Phone: phone, Phone, phone_number
+    - Notes: notes, Notes, notes_text (optional)
+
+3. **Upload and Distribute**
+    - Click "Upload CSV" button
+    - Select your CSV file
+    - Click "Upload & Distribute"
+    - The system will automatically distribute tasks equally among all active agents
+
+4. **View Distribution**
+    - Click "View Distribution" on any batch
+    - See how tasks were distributed among agents
+    - View individual task details
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - Admin login
+- `POST /api/auth/register` - Admin registration
+- `GET /api/auth/me` - Get current admin profile
+
+### Agents
+- `GET /api/agents` - Get all agents
+- `POST /api/agents` - Create new agent
+- `PUT /api/agents/:id` - Update agent
+- `DELETE /api/agents/:id` - Delete agent
+
+### Tasks
+- `POST /api/tasks/upload` - Upload CSV file
+- `GET /api/tasks` - Get all tasks
+- `GET /api/tasks/batches` - Get all batches
+- `GET /api/tasks/distribution/:batchId` - Get task distribution for a batch
+
+## Project Structure
+
+```
+mern-task-distribution-system/
+├── backend/
+│   ├── models/          # MongoDB models
+│   ├── routes/          # API routes
+│   ├── middleware/      # Custom middleware
+│   ├── uploads/         # File uploads directory
+│   ├── server.js        # Main server file
+│   └── package.json     # Backend dependencies
+├── frontend/
+│   ├── public/          # Static files
+│   ├── src/
+│   │   ├── components/  # React components
+│   │   ├── context/     # React context
+│   │   ├── services/    # API services
+│   │   └── utils/       # Utility functions
+│   └── package.json     # Frontend dependencies
+├── package.json         # Root package.json
+└── README.md           # This file
+```
+
+## Technology Stack
+
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** - Database
+- **Mongoose** - ODM for MongoDB
+- **JWT** - Authentication
+- **Multer** - File upload handling
+- **CSV Parser** - CSV file processing
+- **Bcrypt** - Password hashing
+
+### Frontend
+- **React.js** - Frontend framework
+
+- **React Router** - Client-side routing
+- **Axios** - HTTP client
+- **Context API** - State management
+
+## Security Features
+
+- Password hashing with bcrypt
+- JWT token authentication
+- Input validation and sanitization
+- CORS configuration
+- Error handling middleware
+
+## Error Handling
+
+The application includes comprehensive error handling:
+- API validation errors
+- File upload errors
+- Authentication errors
+- Database connection errors
+- Client-side error boundaries
